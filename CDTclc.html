@@ -1,0 +1,394 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;html lang="ru"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Финансовый Калькулятор Caspian Dream Team&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://unpkg.com/@babel/standalone/babel.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="root"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">```</p>
+<p class="p1">&lt;script type="text/babel"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const { useState } = React;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Иконки (SVG)</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const Calculator = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;rect x="4" y="2" width="16" height="20" rx="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="8" y1="6" x2="16" y2="6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="16" y1="14" x2="16" y2="18"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="8" y1="18" x2="12" y2="18"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="8" y1="14" x2="8" y2="14"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="12" y1="14" x2="12" y2="14"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const DollarSign = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="12" y1="1" x2="12" y2="23"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const Home = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;polyline points="9 22 9 12 15 12 15 22"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const CreditCard = () =&gt; (</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;rect x="1" y="4" width="22" height="16" rx="2" ry="2"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;line x1="1" y1="10" x2="23" y2="10"/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/svg&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>function CaspianFinanceCalculator() {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [priceUSD, setPriceUSD] = useState('');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [showInstallment, setShowInstallment] = useState(false);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [showMortgage, setShowMortgage] = useState(false);</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [installmentDownPercent, setInstallmentDownPercent] = useState('30');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [installmentMonths, setInstallmentMonths] = useState('24');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [mortgageDownPercent, setMortgageDownPercent] = useState('30');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const [mortgageYears, setMortgageYears] = useState('15');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const RATE = 1.7;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const VAT_RETURN = 0.045;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const calculateResults = () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const price = parseFloat(priceUSD);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!price || price &lt;= 0) return null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const priceAZN = price * RATE;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const vatReturnUSD = price * VAT_RETURN;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const vatReturnAZN = vatReturnUSD * RATE;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let installment = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (showInstallment) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const downPercent = parseFloat(installmentDownPercent) / 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const months = parseInt(installmentMonths);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const downPaymentUSD = price * downPercent;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const remainderUSD = price - downPaymentUSD;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const monthlyUSD = remainderUSD / months;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>installment = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>downPercent: parseFloat(installmentDownPercent),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>downPaymentUSD,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>remainderUSD,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>months,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyUSD</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>let mortgage = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (showMortgage) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const downPercent = parseFloat(mortgageDownPercent) / 100;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const years = parseInt(mortgageYears);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const rate = years &lt;= 10 ? 0.11 : 0.12;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const downPaymentAZN = priceAZN * downPercent;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const loanAZN = priceAZN - downPaymentAZN;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const r = rate / 12;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const n = years * 12;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const monthlyAZN = loanAZN * (r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>mortgage = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>downPercent: parseFloat(mortgageDownPercent),</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>downPaymentAZN,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>loanAZN,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>years,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>rate: rate * 100,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>monthlyAZN,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>vatReturnUSD,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>vatReturnAZN</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>priceUSD: price,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>priceAZN,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>vatReturnUSD,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>vatReturnAZN,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>installment,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>mortgage</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const results = calculateResults();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>const formatNumber = (num) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return new Intl.NumberFormat('ru-RU', {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>minimumFractionDigits: 2,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>maximumFractionDigits: 2</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}).format(num);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>return (</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 md:p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div className="max-w-4xl mx-auto"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div className="bg-white rounded-2xl shadow-2xl overflow-hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex items-center gap-3 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Calculator /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;h1 className="text-2xl md:text-3xl font-bold"&gt;Финансовый Калькулятор&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;p className="text-blue-100"&gt;Caspian Dream Team&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div className="p-6 space-y-6"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="bg-gray-50 p-4 rounded-lg"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;label className="block text-sm font-semibold text-gray-700 mb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;span className="inline-flex items-center gap-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;DollarSign /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>Цена объекта после скидки (USD)</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>type="number"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>value={priceUSD}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>onChange={(e) =&gt; setPriceUSD(e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>placeholder="Введите цену в USD"</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none text-lg"</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="flex flex-wrap gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>onClick={() =&gt; setShowInstallment(!showInstallment)}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>showInstallment</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>? 'bg-blue-600 text-white'</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>: 'bg-gray-200 text-gray-700 hover:bg-gray-300'</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>}`}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;CreditCard /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Внутренняя рассрочка</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>onClick={() =&gt; setShowMortgage(!showMortgage)}</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>className={`flex items-center gap-2 px-4 py-2 rounded-lg font-semibold transition ${</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>showMortgage</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>? 'bg-indigo-600 text-white'</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>: 'bg-gray-200 text-gray-700 hover:bg-gray-300'</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>}`}</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;Home /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Ипотека</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{showInstallment &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-blue-50 p-4 rounded-lg space-y-3 border-2 border-blue-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-blue-900"&gt;Параметры рассрочки&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="grid md:grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="block text-sm font-semibold text-gray-700 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>Первый взнос (%)</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>type="number"</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>value={installmentDownPercent}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>onChange={(e) =&gt; setInstallmentDownPercent(e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="block text-sm font-semibold text-gray-700 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>Срок (месяцев, до 48)</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>type="number"</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>value={installmentMonths}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>onChange={(e) =&gt; setInstallmentMonths(e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>max="48"</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-blue-500 focus:outline-none"</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                            </span>{showMortgage &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-indigo-50 p-4 rounded-lg space-y-3 border-2 border-indigo-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-indigo-900"&gt;Параметры ипотеки&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="grid md:grid-cols-2 gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="block text-sm font-semibold text-gray-700 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>Первый взнос (%)</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>type="number"</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>value={mortgageDownPercent}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>onChange={(e) =&gt; setMortgageDownPercent(e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-indigo-500 focus:outline-none"</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;label className="block text-sm font-semibold text-gray-700 mb-1"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>Срок (лет)</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;input</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>type="number"</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>value={mortgageYears}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>onChange={(e) =&gt; setMortgageYears(e.target.value)}</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:border-indigo-500 focus:outline-none"</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>/&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{results &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="p-6 bg-gray-50 space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white p-4 rounded-lg shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-lg text-gray-800 mb-3 border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>📌 Цена объекта</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-gray-600"&gt;Цена после скидки:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="font-bold text-blue-600"&gt;{formatNumber(results.priceUSD)} USD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-gray-600"&gt;Цена в манатах (курс 1.7):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="font-bold text-blue-600"&gt;{formatNumber(results.priceAZN)} AZN&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;div className="bg-white p-4 rounded-lg shadow"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;h3 className="font-bold text-lg text-gray-800 mb-3 border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>💰 Возврат НДС (4.5%)</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-gray-600"&gt;Клиенту вернётся:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="font-bold text-green-600"&gt;{formatNumber(results.vatReturnUSD)} USD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="text-gray-600"&gt;Эквивалент в манатах:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;span className="font-bold text-green-600"&gt;{formatNumber(results.vatReturnAZN)} AZN&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{results.installment &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="bg-white p-4 rounded-lg shadow border-2 border-blue-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 className="font-bold text-lg text-gray-800 mb-3 border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>🏷 Внутренняя рассрочка Caspian Dream Team</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Первый взнос:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{results.installment.downPercent}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Первый взнос (USD):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold text-blue-600"&gt;{formatNumber(results.installment.downPaymentUSD)} USD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Остаток (USD):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{formatNumber(results.installment.remainderUSD)} USD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Срок рассрочки:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{results.installment.months} мес&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between bg-blue-50 p-2 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-700 font-semibold"&gt;Ежемесячный платёж:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold text-blue-700 text-lg"&gt;{formatNumber(results.installment.monthlyUSD)} USD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                                </span>{results.mortgage &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;div className="bg-white p-4 rounded-lg shadow border-2 border-indigo-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;h3 className="font-bold text-lg text-gray-800 mb-3 border-b pb-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>🏦 Ипотека</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;div className="space-y-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Первый взнос:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{results.mortgage.downPercent}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Первый взнос (AZN):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold text-indigo-600"&gt;{formatNumber(results.mortgage.downPaymentAZN)} AZN&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Кредитная сумма (AZN):&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{formatNumber(results.mortgage.loanAZN)} AZN&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Срок ипотеки:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{results.mortgage.years} лет&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-600"&gt;Годовая ставка:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold"&gt;{results.mortgage.rate}%&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="flex justify-between bg-indigo-50 p-2 rounded"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="text-gray-700 font-semibold"&gt;Ежемесячный платёж:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;span className="font-bold text-indigo-700 text-lg"&gt;{formatNumber(results.mortgage.monthlyAZN)} AZN&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;div className="mt-3 pt-3 border-t border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span className="text-gray-600"&gt;Возврат НДС:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span className="font-bold text-green-600"&gt;{formatNumber(results.mortgage.vatReturnUSD)} USD&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;div className="flex justify-between"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span className="text-gray-600"&gt;Возврат НДС:&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                    </span>&lt;span className="font-bold text-green-600"&gt;{formatNumber(results.mortgage.vatReturnAZN)} AZN&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                        </span>{!results &amp;&amp; (</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div className="p-6 text-center text-gray-500"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;Calculator /&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p className="mt-3"&gt;Введите цену объекта для начала расчёта&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>)}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const root = ReactDOM.createRoot(document.getElementById('root'));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>root.render(&lt;CaspianFinanceCalculator /&gt;);</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p1">```</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
